@@ -642,7 +642,18 @@
                     const r = await fetch(URL, { headers: H }); if (!r.ok) return;
                     const j = await r.json(); if (!j.content) return;
                     const t = b64d(j.content.content);
-                    if (t !== raw) { sha = j.content.sha; raw = t; try { mem = JSON.parse(t) } catch (e) { } mirror(); emitAll() }
+                    if (t !== raw) {
+                        sha = j.content.sha; raw = t;
+                        let nm; try { nm = JSON.parse(t) } catch (e) { return }
+                        let restore = false;
+                        for (const k of Object.keys(mem)) {
+                            if (!k.startsWith("inbox/")) continue;
+                            const lo = (mem[k].list || []).map(o => o.id), ro = ((nm[k] || {}).list || []).map(o => o.id);
+                            const missing = (mem[k].list || []).filter(o => !ro.includes(o.id));
+                            if (missing.length) { nm[k] = { list: [...((nm[k] || {}).list || []), ...missing] }; restore = true }
+                        }
+                        mem = nm; mirror(); emitAll(); if (restore) put()
+                    }
                 } catch (e) { }
             };
             pull(); setInterval(pull, 6000);
