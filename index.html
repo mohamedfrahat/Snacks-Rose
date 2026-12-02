@@ -180,7 +180,7 @@ function render(){
 const refCtl = id => { const p=P(id); document.querySelectorAll(`.ctl[data-p="${CSS.escape(id)}"]`).forEach(e=>e.innerHTML=ctl(p)) };
 const addCart = (k,d) => { const [pid,g]=k.split("|"); const i=cart.findIndex(c=>c.pid==pid && c.g==g); if(i<0) return; cart[i].q+=d; if(cart[i].q<1) cart.splice(i,1); saveCart(); render(); };
 
-// ===== أهم حتة: إرسال الطلب لـ Supabase =====
+// ===== أهم حتة: إرسال الطلب لـ Supabase - insert بس من غير select =====
 async function placeOrder(){
   const name=(F.name||"").trim();
   const addr=(F.addr||"").trim();
@@ -201,7 +201,7 @@ async function placeOrder(){
     status: "جديد"
   };
 
-  const { data, error } = await supabaseClient.from("orders").insert([orderData]).select().single();
+  const { error } = await supabaseClient.from("orders").insert([orderData]);
 
   if(error){
     console.error(error);
@@ -209,7 +209,7 @@ async function placeOrder(){
     return toast("حصلت مشكلة، حاول تاني");
   }
 
-  const oForThanks = { id:String(data.id), name, addr, phone, items:orderData.items.map(i=>({ n:i.name, g:i.g, q:i.q })), total:orderData.total };
+  const oForThanks = { id:String(Date.now()), name, addr, phone, items:orderData.items.map(i=>({ n:i.name, g:i.g, q:i.q })), total:orderData.total };
   try{ localStorage.setItem("sr_last", JSON.stringify(oForThanks)) }catch(e){}
 
   cart=[]; saveCart(); F={};
