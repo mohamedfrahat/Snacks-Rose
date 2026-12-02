@@ -70,7 +70,7 @@ footer a{display:inline-block;margin:4px 8px;text-decoration:none;background:#ff
 // ===== Supabase - موقع العميل - insert بس من غير Login =====
 const SUPABASE_URL = "https://lxpacuzywmjftnbfvoyp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_i94FivuBcG90O63DMcBIOQ_nXl-6Qcn";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const WA = "201553330112";
 const SOCIAL = { "فيسبوك": "#", "إنستجرام": "#", "تيك توك": "#" };
@@ -201,7 +201,7 @@ async function placeOrder(){
     status: "جديد"
   };
 
-  const { data, error } = await supabase.from("orders").insert([orderData]).select().single();
+  const { data, error } = await supabaseClient.from("orders").insert([orderData]).select().single();
 
   if(error){
     console.error(error);
@@ -209,7 +209,6 @@ async function placeOrder(){
     return toast("حصلت مشكلة، حاول تاني");
   }
 
-  // حفظ نسخة للصفحة بتاعة الشكر والواتساب
   const oForThanks = { id:String(data.id), name, addr, phone, items:orderData.items.map(i=>({ n:i.name, g:i.g, q:i.q })), total:orderData.total };
   try{ localStorage.setItem("sr_last", JSON.stringify(oForThanks)) }catch(e){}
 
