@@ -35,6 +35,7 @@ h3.t{font-size:22px;font-weight:800;margin:22px 0 10px}
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.sl h2{font-size:22px}}
 .pc{background:var(--card);border-radius:20px;overflow:hidden;border:2px solid var(--line);display:flex;flex-direction:column}
 .pi{aspect-ratio:1/1;background:var(--soft) center/cover;display:flex;align-items:center;justify-content:center;font-size:64px;cursor:pointer}
+.pi img{width:100%;height:100%;object-fit:cover;display:block}
 .pb{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pn{font-weight:800;cursor:pointer;line-height:1.3}
 .pd{font-size:13px;opacity:.8;margin:0}
@@ -48,7 +49,8 @@ select,input,textarea{background:var(--bg);border:2px solid var(--line);border-r
 .btn.g{background:var(--soft);color:var(--ink)}
 .box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;margin-bottom:14px}
 .ln{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
-.ln .th{width:56px;height:56px;border-radius:12px;background:var(--soft) center/cover;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+.ln .th{width:56px;height:56px;border-radius:12px;background:var(--soft) center/cover;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none;overflow:hidden}
+.ln .th img{width:100%;height:100%;object-fit:cover}
 .ln div.i{flex:1}
 .sum{display:flex;justify-content:space-between;padding:4px 0}
 .sum.tot{font-weight:800;font-size:20px;border-top:2px solid var(--ink);margin-top:6px;padding-top:8px}
@@ -61,13 +63,14 @@ footer{background:var(--ink);color:var(--card);margin-top:30px;padding:22px 14px
 footer a{display:inline-block;margin:4px 8px;text-decoration:none;background:#fff2;border-radius:20px;padding:4px 14px}
 .toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--card);padding:10px 20px;border-radius:24px;z-index:60}
 .empty{text-align:center;padding:40px 10px;opacity:.8}
+.loading{text-align:center;padding:60px 10px;font-size:18px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="ov"></div>
 <script>
-// ===== Supabase - موقع العميل - insert بس من غير Login =====
+// ===== Supabase - موقع العميل =====
 const SUPABASE_URL = "https://lxpacuzywmjftnbfvoyp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_i94FivuBcG90O63DMcBIOQ_nXl-6Qcn";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -75,8 +78,8 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const WA = "201553330112";
 const SOCIAL = { "فيسبوك": "#", "إنستجرام": "#", "تيك توك": "#" };
 const SHIP = 60;
-// حط هنا لينك اللوجو بتاعك بدل السطر ده لو عايز ترجعه
-const LOGO = "";
+// اللوجو من فولدر images - حط صورة اسمها logo.jpg في فولدر images
+const LOGO = "images/logo.jpg";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -85,35 +88,72 @@ const money = n => N(Math.round(n * 100) / 100) + " جنيه";
 const W = g => g == 1000 ? "١ كيلو" : g > 1000 ? N(g / 1000) + " كيلو" : N(g) + " جرام";
 const en = s => String(s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
 
-const DEF = {
-  cats: [
-    { id: "c1", n: "فواكه مجففة", e: "🍑", fr: 1 },
-    { id: "c2", n: "مكسرات", e: "🥜" },
-    { id: "c3", n: "شوكولاتات وتسالي", e: "🍫" },
-    { id: "c4", n: "عروض", e: "🎁" }
-  ],
-  products: [
-    ["p1","مشمش مجفف","مشمش مجفف طبيعي بدون سكر مضاف","c1",320],
-    ["p2","تين مجفف","تين مجفف طري وغني بالألياف","c1",380],
-    ["p3","لوز","لوز محمص مقرمش","c2",650],
-    ["p4","كاجو","كاجو درجة أولى","c2",700],
-    ["p5","بندق شوكولاتة","بندق مغطى بشوكولاتة بالحليب","c3",420],
-    ["p6","شوكولاتة داكنة","ألواح شوكولاتة داكنة ٧٠٪","c3",380],
-    ["p7","بوكس تشكيلة مكسرات","تشكيلة لوز وكاجو وبندق","c4",600,"500,1000"]
-  ].map((a,i)=>({ id:a[0], name:a[1], desc:a[2], cat:a[3], kg:a[4], sizes:a[5]||"", img:"", t:i })),
-  banners: [
-    { id:"b1", t:"أهلاً بيك في Snacks Rose", s:"شوكولاتة ومكسرات طازجة لحد باب بيتك", img:"" },
-    { id:"b2", t:"عروض الأسبوع", s:"خصومات على تشكيلات المكسرات والشوكولاتة", img:"" }
-  ]
-};
+// الأقسام الثابتة - الاسم لازم يطابق القسم في الأدمن بالظبط
+const CATS = [
+  { id: "فواكه مجففة", n: "فواكه مجففة", e: "🍑", fr: 1 },
+  { id: "مكسرات", n: "مكسرات", e: "🥜" },
+  { id: "شوكولاتات وتسالي", n: "شوكولاتات وتسالي", e: "🍫" },
+  { id: "عروض", n: "عروض", e: "🎁" }
+];
 
-let S = { cats: DEF.cats, products: DEF.products, banners: DEF.banners };
+const BANNERS = [
+  { t: "أهلاً بيك في Snacks Rose", s: "شوكولاتة ومكسرات طازجة لحد باب بيتك", img: "" },
+  { t: "عروض الأسبوع", s: "خصومات على تشكيلات المكسرات والشوكولاتة", img: "" }
+];
+
+// منتجات احتياطية لو الداتا بيز مردتش - بنفس شكل جدول products
+const FALLBACK_PRODUCTS = [
+  { id: 1, name: "مشمش مجفف", description: "مشمش مجفف طبيعي بدون سكر مضاف", category: "فواكه مجففة", price_per_kilo: 320, sizes: "", image_url: "", sort_order: 1 },
+  { id: 2, name: "تين مجفف", description: "تين مجفف طري وغني بالألياف", category: "فواكه مجففة", price_per_kilo: 380, sizes: "", image_url: "", sort_order: 2 },
+  { id: 3, name: "لوز", description: "لوز محمص مقرمش", category: "مكسرات", price_per_kilo: 650, sizes: "", image_url: "", sort_order: 3 },
+  { id: 4, name: "كاجو", description: "كاجو درجة أولى", category: "مكسرات", price_per_kilo: 700, sizes: "", image_url: "", sort_order: 4 },
+  { id: 5, name: "بندق شوكولاتة", description: "بندق مغطى بشوكولاتة بالحليب", category: "شوكولاتات وتسالي", price_per_kilo: 420, sizes: "", image_url: "", sort_order: 5 },
+  { id: 6, name: "شوكولاتة داكنة", description: "ألواح شوكولاتة داكنة ٧٠٪", category: "شوكولاتات وتسالي", price_per_kilo: 380, sizes: "", image_url: "", sort_order: 6 },
+  { id: 7, name: "بوكس تشكيلة مكسرات", description: "تشكيلة لوز وكاجو وبندق", category: "عروض", price_per_kilo: 600, sizes: "500,1000", image_url: "", sort_order: 7 }
+];
+
+let S = { cats: CATS, products: [], banners: BANNERS, loaded: false };
 let f = "all", modal = null, sel = {}, F = {}, sl = 0, timer = null;
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem("sr_cart") || "[]") } catch(e){}
 
+// تحويل صف من جدول products لشكل المنتج اللي الموقع بيفهمه
+function mapProduct(row){
+  return {
+    id: row.id,
+    name: row.name,
+    desc: row.description || "",
+    cat: row.category || "مكسرات",
+    kg: Number(row.price_per_kilo) || 0,
+    sizes: row.sizes || "",
+    img: row.image_url || "",
+    t: Number(row.sort_order) || 0
+  };
+}
+
+async function loadProducts(){
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("*")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true })
+    .order("id", { ascending: true });
+
+  if(!error && data && data.length){
+    S.products = data.map(mapProduct);
+  } else {
+    // لو مفيش منتجات في الداتا بيز أو حصل خطأ، استخدم الاحتياطي عشان الموقع مايفضاش
+    S.products = FALLBACK_PRODUCTS.map(mapProduct);
+  }
+  S.loaded = true;
+  // نضف السلة من منتجات اتحذفت من الأدمن
+  cart = cart.filter(c => S.products.some(p => String(p.id) === String(c.pid)));
+  saveCart();
+  render();
+}
+
 const saveCart = () => { try{ localStorage.setItem("sr_cart", JSON.stringify(cart)) }catch(e){} };
-const P = id => S.products.find(p => p.id == id);
+const P = id => S.products.find(p => String(p.id) === String(id));
 const C = id => S.cats.find(c => c.id == id) || {};
 const sizes = p => p.sizes ? String(p.sizes).split(",").map(Number).filter(Boolean) : (C(p.cat).fr ? [50,100,150,200,250] : [250,500,1000]);
 const price = (p,g) => p.kg * g / 1000;
@@ -122,8 +162,11 @@ const lines = () => cart.map(c => ({ ...c, p: P(c.pid) })).filter(l => l.p);
 const sub = () => lines().reduce((s,l) => s + price(l.p,l.g) * l.q, 0);
 const cnt = () => cart.reduce((s,c) => s + c.q, 0);
 const toast = m => { const d=document.createElement("div"); d.className="toast"; d.textContent=m; document.body.append(d); setTimeout(()=>d.remove(),2200) };
-const thumb = p => `style="background-image:url('${esc(p.img || "")}')"`;
-const ph = p => p.img ? "" : C(p.cat).e || "🍫";
+
+// الصورة: لو فيه image_url زي images/cashew.jpg هيتعرض، لو مفيش هيظهر الإيموجي
+const thumb = p => p.img ? `style="padding:0"` : `style="background-image:url('')"`;
+const ph = p => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.parentElement.innerHTML='${C(p.cat).e || "🍫"}'">` : (C(p.cat).e || "🍫");
+const thumbSmall = p => p.img ? `<img src="${esc(p.img)}" alt="" onerror="this.remove()">` : (C(p.cat).e || "🍫");
 
 function ctl(p){
   const c = cs(p);
@@ -132,10 +175,11 @@ function ctl(p){
 function card(p){
   return `<div class="pc"><div class="pi" ${thumb(p)} data-a="open" data-p="${esc(p.id)}">${ph(p)}</div><div class="pb"><div class="pn" data-a="open" data-p="${esc(p.id)}">${esc(p.name)}</div><p class="pd">${esc((p.desc||"").slice(0,50))}</p><div class="ctl" data-p="${esc(p.id)}" style="display:flex;flex-direction:column;gap:8px;margin-top:auto">${ctl(p)}</div></div></div>`
 }
-const nav = () => `<div class="nav"><a href="#home">${LOGO ? `<img src="${LOGO}" alt="Snacks Rose">` : `<b style="font-size:22px">🌹</b>`}</a><b>Snacks Rose</b><button class="cartbtn" onclick="location.hash='#cart'">🛒 السلة <i>${N(cnt())}</i> ${cnt() ? "• " + money(sub()+SHIP) : ""}</button></div>`;
-const foot = () => `<footer>${LOGO ? `<img src="${LOGO}" width="64" height="64" style="border-radius:50%" alt="">` : ""}<div style="font-weight:800;font-size:18px">Snacks Rose</div><div>شوكولاتة ومكسرات</div><div>${Object.entries(SOCIAL).map(([k,v])=>`<a href="${v}" target="_blank" rel="noopener">${k}</a>`).join("")}<a href="https://wa.me/${WA}" target="_blank" rel="noopener">واتساب</a></div><small>© Snacks Rose</small></footer>`;
+const nav = () => `<div class="nav"><a href="#home">${LOGO ? `<img src="${LOGO}" alt="Snacks Rose" onerror="this.style.display='none'">` : `<b style="font-size:22px">🌹</b>`}</a><b>Snacks Rose</b><button class="cartbtn" onclick="location.hash='#cart'">🛒 السلة <i>${N(cnt())}</i> ${cnt() ? "• " + money(sub()+SHIP) : ""}</button></div>`;
+const foot = () => `<footer>${LOGO ? `<img src="${LOGO}" width="64" height="64" style="border-radius:50%;object-fit:cover" alt="" onerror="this.style.display='none'">` : ""}<div style="font-weight:800;font-size:18px">Snacks Rose</div><div>شوكولاتة ومكسرات</div><div>${Object.entries(SOCIAL).map(([k,v])=>`<a href="${v}" target="_blank" rel="noopener">${k}</a>`).join("")}<a href="https://wa.me/${WA}" target="_blank" rel="noopener">واتساب</a></div><small>© Snacks Rose</small></footer>`;
 
 function home(){
+  if(!S.loaded) return `<div class="wrap"><div class="loading">جارٍ تحميل المنتجات... 🌹</div></div>`;
   const ps = S.products.filter(p => f=="all" || p.cat==f).sort((a,b)=>a.t-b.t);
   return `<div class="wrap"><div class="slider">${S.banners.map((b,i)=>`<div class="sl ${i==sl?"on":""}" style="${b.img?`background-image:linear-gradient(#0004,#0004),url('${esc(b.img)}')`:""}"><h2>${esc(b.t)}</h2><p>${esc(b.s)}</p></div>`).join("")}<div class="dots">${S.banners.map((b,i)=>`<span class="${i==sl?"on":""}" data-a="dot" data-i="${i}"></span>`).join("")}</div></div>
 <h3 class="t">الأقسام</h3><div class="cats"><div class="cat ${f=="all"?"on":""}" data-a="cat" data-c="all"><span>🛍</span>الكل</div>${S.cats.map(c=>`<div class="cat ${f==c.id?"on":""}" data-a="cat" data-c="${esc(c.id)}"><span>${esc(c.e)}</span>${esc(c.n)}</div>`).join("")}</div>
@@ -145,7 +189,7 @@ function home(){
 function cartPg(){
   const L = lines();
   if(!L.length) return `<div class="wrap"><div class="empty"><div style="font-size:60px">🛒</div><h3>السلة فاضية</h3><button class="btn" onclick="location.hash='#home'">كمّل تسوق</button></div></div>`;
-  return `<div class="wrap"><h3 class="t">سلة المشتريات</h3><div class="box">${L.map(l=>`<div class="ln"><div class="th" ${thumb(l.p)}>${ph(l.p)}</div><div class="i"><b>${esc(l.p.name)}</b><br><small>${W(l.g)} • ${money(price(l.p,l.g))}</small></div><div class="qty"><button data-a="cm" data-k="${esc(l.pid)}|${l.g}">−</button><b>${N(l.q)}</b><button data-a="cp" data-k="${esc(l.pid)}|${l.g}">+</button></div><b>${money(price(l.p,l.g)*l.q)}</b><button class="btn g" data-a="rm" data-k="${esc(l.pid)}|${l.g}">✕</button></div>`).join("")}</div>
+  return `<div class="wrap"><h3 class="t">سلة المشتريات</h3><div class="box">${L.map(l=>`<div class="ln"><div class="th">${thumbSmall(l.p)}</div><div class="i"><b>${esc(l.p.name)}</b><br><small>${W(l.g)} • ${money(price(l.p,l.g))}</small></div><div class="qty"><button data-a="cm" data-k="${esc(l.pid)}|${l.g}">−</button><b>${N(l.q)}</b><button data-a="cp" data-k="${esc(l.pid)}|${l.g}">+</button></div><b>${money(price(l.p,l.g)*l.q)}</b><button class="btn g" data-a="rm" data-k="${esc(l.pid)}|${l.g}">✕</button></div>`).join("")}</div>
 <div class="box"><h3 style="margin:0 0 6px">الحساب</h3><div class="sum"><span>إجمالي المنتجات</span><span>${money(sub())}</span></div><div class="sum"><span>الشحن (ثابت لأي مكان)</span><span>${money(SHIP)}</span></div><div class="sum tot"><span>الإجمالي</span><span>${money(sub()+SHIP)}</span></div></div>
 <div class="box"><h3 style="margin:0">بيانات التوصيل</h3><label>الاسم</label><input data-f="name" value="${esc(F.name||"")}" autocomplete="name"><label>العنوان</label><textarea data-f="addr" rows="2" autocomplete="street-address">${esc(F.addr||"")}</textarea><label>رقم الموبايل</label><input data-f="phone" type="tel" inputmode="tel" value="${esc(F.phone||"")}" autocomplete="tel"><br><br><button class="btn" id="orderBtn" style="width:100%;font-size:18px" data-a="order">تأكيد الطلب</button></div></div>`
 }
@@ -177,10 +221,9 @@ function render(){
   }
 }
 
-const refCtl = id => { const p=P(id); document.querySelectorAll(`.ctl[data-p="${CSS.escape(id)}"]`).forEach(e=>e.innerHTML=ctl(p)) };
+const refCtl = id => { const p=P(id); document.querySelectorAll(`.ctl[data-p="${CSS.escape(String(id))}"]`).forEach(e=>e.innerHTML=ctl(p)) };
 const addCart = (k,d) => { const [pid,g]=k.split("|"); const i=cart.findIndex(c=>c.pid==pid && c.g==g); if(i<0) return; cart[i].q+=d; if(cart[i].q<1) cart.splice(i,1); saveCart(); render(); };
 
-// ===== أهم حتة: إرسال الطلب لـ Supabase - insert بس من غير select =====
 async function placeOrder(){
   const name=(F.name||"").trim();
   const addr=(F.addr||"").trim();
@@ -188,10 +231,8 @@ async function placeOrder(){
   if(!name || !addr) return toast("من فضلك اكتب الاسم والعنوان");
   if(!/^01\d{9}$/.test(phone)) return toast("رقم الموبايل غير صحيح");
   const L=lines(); if(!L.length) return;
-
   const btn=document.getElementById("orderBtn");
   if(btn){ btn.disabled=true; btn.textContent="جارٍ إرسال الطلب..."; }
-
   const orderData = {
     customer_name: name,
     phone: phone,
@@ -200,18 +241,14 @@ async function placeOrder(){
     total: sub() + SHIP,
     status: "جديد"
   };
-
   const { error } = await supabaseClient.from("orders").insert([orderData]);
-
   if(error){
     console.error(error);
     if(btn){ btn.disabled=false; btn.textContent="تأكيد الطلب"; }
     return toast("حصلت مشكلة، حاول تاني");
   }
-
   const oForThanks = { id:String(Date.now()), name, addr, phone, items:orderData.items.map(i=>({ n:i.name, g:i.g, q:i.q })), total:orderData.total };
   try{ localStorage.setItem("sr_last", JSON.stringify(oForThanks)) }catch(e){}
-
   cart=[]; saveCart(); F={};
   location.hash="#thanks";
 }
@@ -230,7 +267,6 @@ document.addEventListener("click", async e=>{
   if(a=="rm"){ const [pid,g]=t.dataset.k.split("|"); cart=cart.filter(c=>!(c.pid==pid && c.g==g)); saveCart(); return render() }
   if(a=="order") return placeOrder();
 });
-
 document.addEventListener("change", e=>{
   const t=e.target, a=t.dataset.a;
   if(a=="sz"){ cs(P(t.dataset.p)).g=+t.value; return refCtl(t.dataset.p) }
@@ -241,6 +277,7 @@ document.addEventListener("input", e=>{
 });
 addEventListener("hashchange", ()=>{ modal=null; render(); scrollTo(0,0) });
 render();
+loadProducts();
 </script>
 </body>
 </html>
