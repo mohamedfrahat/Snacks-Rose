@@ -292,28 +292,36 @@
     }
 
     .pb {
-      padding: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       flex: 1;
       min-width: 0
     }
 
     .pn {
-      font-weight: 800;
-      font-size: 14px;
-      line-height: 1.4;
+      font-weight: 900;
+      font-size: 15px;
+      line-height: 1.45;
       cursor: pointer;
-      word-break: break-word
+      word-break: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+      display: block;
+      color: var(--ink)
     }
 
     .pd {
       font-size: 13px;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.6;
       margin: 0;
-      display: none
+      display: block;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+      min-height: 20px
     }
 
     .row {
@@ -875,7 +883,7 @@
     const en = s => String(s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
     const CATS = [
       { id: "فواكه مجففة", n: "فواكه مجففة", e: "🍑", fr: 1 },
-      { id: "مكسرات", n: "مكسرات", e: "🥜" },
+      { id: "مكسرات", n: "مكسرات", e: "🌰" },
       { id: "شوكولاتات وتسالي", n: "شوكولاتات وتسالي", e: "🍫" },
       { id: "عروض", n: "عروض", e: "🎁" }
     ];
@@ -916,7 +924,7 @@
       return `<div class="row"><select data-a="sz" data-p="${esc(p.id)}">${sizes(p).map(g => `<option value="${g}" ${g == c.g ? "selected" : ""}>${W(g)}</option>`).join("")}</select><div class="qty"><button data-a="qm" data-p="${esc(p.id)}">−</button><b>${N(c.q)}</b><button data-a="qp" data-p="${esc(p.id)}">+</button></div></div><button class="add" data-a="add" data-p="${esc(p.id)}">أضف للسلة  ${money(price(p, c.g) * c.q)}</button>`
     }
     function card(p) {
-      return `<div class="pc"><div class="pi" data-a="open" data-p="${esc(p.id)}">${ph(p)}<span class="tag">${esc(C(p.cat).n || "")}</span></div><div class="pb"><div class="pn" data-a="open" data-p="${esc(p.id)}">${esc(p.name)}</div><p class="pd">${esc((p.desc || "").slice(0, 55))}</p><div class="ctl" data-p="${esc(p.id)}" style="display:flex;flex-direction:column;gap:8px;margin-top:auto">${ctl(p)}</div></div></div>`
+      return `<div class="pc"><div class="pi" data-a="open" data-p="${esc(p.id)}">${ph(p)}<span class="tag">${esc(C(p.cat).n || "")}</span></div><div class="pb"><div class="pn" data-a="open" data-p="${esc(p.id)}">${esc(p.name)}</div>${p.desc ? `<p class="pd">${esc(p.desc)}</p>` : ``}<div class="ctl" data-p="${esc(p.id)}" style="display:flex;flex-direction:column;gap:8px;margin-top:auto">${ctl(p)}</div></div></div>`
     }
     const nav = () => `<a href="#home"><div class="nav"><div class="logo-wrap">${LOGO ? `<img src="${LOGO}" alt="Snacks Rose" onerror="this.parentElement.innerHTML='🌹'">` : `🌹`}</div><div class="brand"><b>Snacks Rose</b><small>مكسرات • شوكولاتة • فواكه مجففة</small></div></div></a>`;
     const cartFloat = () => `<button class="cart-float" onclick="location.hash='#cart'">🛒${cnt() ? `<span class="count">${N(cnt())}</span>` : ``}</button>`;
