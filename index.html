@@ -5,6 +5,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Snacks Rose | مكسرات وشوكولاتة</title>
+
+  <!-- ===== Preview اللي بيظهر على واتساب وفيسبوك ===== -->
+  <meta name="description" content="مكسرات وشوكولاتة وفواكه مجففة بجودة تتحس، اختار الوزن اللي يناسبك واطلب في دقيقة. الدفع عند الاستلام.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://snacks-rose.vercel.app/">
+  <meta property="og:site_name" content="Snacks Rose">
+  <meta property="og:title" content="Snacks Rose | مكسرات وشوكولاتة طازة لحد باب بيتك">
+  <meta property="og:description" content="مكسرات وشوكولاتة وفواكه مجففة بجودة تتحس، اختار الوزن اللي يناسبك واطلب في دقيقة. الدفع عند الاستلام.">
+  <meta property="og:image" content="https://snacks-rose.vercel.app/images/logo.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ar_EG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Snacks Rose | مكسرات وشوكولاتة طازة لحد باب بيتك">
+  <meta name="twitter:description" content="مكسرات وشوكولاتة وفواكه مجففة بجودة تتحس، اختار الوزن اللي يناسبك واطلب في دقيقة.">
+  <meta name="twitter:image" content="https://snacks-rose.vercel.app/images/logo.webp">
+
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -31,7 +48,8 @@
     body {
       background: var(--bg);
       color: var(--ink);
-      font: 400 16px/1.6 Cairo, Tahoma, sans-serif
+      font: 400 16px/1.6 Cairo, Tahoma, sans-serif;
+      overflow-x: hidden
     }
 
     button,
@@ -47,7 +65,11 @@
       text-decoration: none
     }
 
-    /* ===== هيدر - من غير واتساب ===== */
+    img {
+      max-width: 100%
+    }
+
+    /* ===== هيدر ===== */
     .nav {
       position: sticky;
       top: 0;
@@ -57,13 +79,13 @@
       border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 16px
+      gap: 10px;
+      padding: 10px 12px
     }
 
     .nav .logo-wrap {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       overflow: hidden;
       background: var(--rose-soft);
@@ -84,26 +106,29 @@
 
     .nav .brand {
       flex: 1;
-      line-height: 1.2
+      line-height: 1.2;
+      min-width: 0
     }
 
     .nav .brand b {
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: .2px
+      font-size: 18px;
+      font-weight: 900
     }
 
     .nav .brand small {
       display: block;
       color: var(--muted);
-      font-size: 12px;
-      font-weight: 600
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
     }
 
     .wrap {
       max-width: 1150px;
       margin: auto;
-      padding: 16px;
+      padding: 12px;
       padding-bottom: 110px
     }
 
@@ -111,48 +136,48 @@
     .hero {
       background: linear-gradient(135deg, #2b1a1a 0%, #5a2e35 55%, #d9667a 100%);
       color: #fff;
-      border-radius: 26px;
-      padding: 28px 22px;
+      border-radius: 22px;
+      padding: 20px 16px;
       position: relative;
       overflow: hidden;
-      margin-bottom: 22px
+      margin-bottom: 18px
     }
 
     .hero::after {
       content: "🌹";
       position: absolute;
-      left: 18px;
+      left: 14px;
       bottom: -18px;
-      font-size: 110px;
+      font-size: 90px;
       opacity: .18
     }
 
     .hero h1 {
-      font-size: 30px;
+      font-size: 24px;
       font-weight: 900;
-      line-height: 1.3;
-      max-width: 75%;
+      line-height: 1.35;
+      max-width: 88%;
       position: relative;
       z-index: 1
     }
 
     .hero p {
       opacity: .9;
-      margin-top: 8px;
-      max-width: 75%;
+      margin-top: 6px;
+      max-width: 88%;
       position: relative;
       z-index: 1;
-      font-size: 15px
+      font-size: 13px
     }
 
     .hero .badge {
       display: inline-block;
       background: rgba(255, 255, 255, .18);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 20px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      margin-bottom: 12px
+      margin-bottom: 10px
     }
 
     /* ===== اقسام ===== */
@@ -160,17 +185,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 24px 0 12px
+      margin: 20px 0 10px;
+      gap: 8px
     }
 
     .sec-title h3 {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 900
     }
 
     .sec-title span {
       color: var(--muted);
-      font-size: 13px
+      font-size: 12px;
+      flex: none
     }
 
     .cats {
@@ -214,19 +241,19 @@
     /* ===== منتجات ===== */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
     }
 
     .pc {
       background: #fff;
       border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: .2s;
-      box-shadow: var(--shadow)
+      box-shadow: var(--shadow);
+      min-width: 0
     }
 
     .pc:active {
@@ -239,7 +266,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 64px;
+      font-size: 48px;
       cursor: pointer;
       overflow: hidden;
       position: relative
@@ -254,41 +281,44 @@
 
     .pi .tag {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 8px;
+      right: 8px;
       background: #fff;
-      padding: 4px 10px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       box-shadow: var(--shadow)
     }
 
     .pb {
-      padding: 14px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      flex: 1
+      gap: 7px;
+      flex: 1;
+      min-width: 0
     }
 
     .pn {
       font-weight: 800;
-      font-size: 16px;
+      font-size: 14px;
       line-height: 1.4;
-      cursor: pointer
+      cursor: pointer;
+      word-break: break-word
     }
 
     .pd {
       font-size: 13px;
       color: var(--muted);
       line-height: 1.5;
-      margin: 0
+      margin: 0;
+      display: none
     }
 
     .row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center
     }
 
@@ -311,48 +341,55 @@
 
     .row select {
       flex: 1;
-      width: auto
+      width: auto;
+      font-size: 13px;
+      padding: 8px 6px
     }
 
     .qty {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: #f8f5f5;
       border-radius: 999px;
-      padding: 3px 8px
+      padding: 3px 6px;
+      flex: none
     }
 
     .qty button {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border: 0;
       border-radius: 50%;
       background: #fff;
       color: var(--ink);
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
       line-height: 1;
       box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
-      font-weight: 800
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center
     }
 
     .qty b {
       min-width: 18px;
-      text-align: center
+      text-align: center;
+      font-size: 14px
     }
 
     .add {
       background: var(--rose);
       color: #fff;
       border: 0;
-      border-radius: 14px;
-      padding: 11px 14px;
+      border-radius: 12px;
+      padding: 10px 6px;
       font-weight: 800;
       cursor: pointer;
       width: 100%;
-      transition: .2s;
-      font-size: 14px
+      font-size: 12px;
+      line-height: 1.4
     }
 
     .add:hover {
@@ -378,22 +415,22 @@
       background: var(--ink)
     }
 
-    /* ===== زرار السلة - ثابت تحت شمال - بسيط - ظاهر على طول ===== */
+    /* ===== زرار السلة ===== */
     .cart-float {
       position: fixed;
-      bottom: 20px;
-      left: 16px;
+      bottom: 16px;
+      left: 14px;
       z-index: 40;
       background: var(--ink);
       color: #fff;
       border: 0;
       border-radius: 50%;
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      font-size: 24px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, .30);
       cursor: pointer
     }
@@ -416,19 +453,21 @@
       border: 2px solid #fff
     }
 
-    /* ===== صفحات ===== */
+    /* ===== صفحات / سلة ===== */
     .box {
       background: #fff;
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow)
     }
 
     .ln {
-      display: flex;
-      gap: 12px;
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      grid-template-areas: "th info rm" "foot foot foot";
+      gap: 8px 10px;
       align-items: center;
       padding: 12px 0;
       border-bottom: 1px dashed var(--line)
@@ -439,15 +478,15 @@
     }
 
     .ln .th {
-      width: 62px;
-      height: 62px;
+      grid-area: th;
+      width: 60px;
+      height: 60px;
       border-radius: 14px;
       background: var(--rose-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
-      flex: none;
+      font-size: 26px;
       overflow: hidden
     }
 
@@ -458,28 +497,69 @@
     }
 
     .ln div.i {
-      flex: 1;
+      grid-area: info;
       min-width: 0
     }
 
     .ln div.i b {
-      font-size: 15px
+      font-size: 15px;
+      line-height: 1.4;
+      display: block;
+      word-break: break-word
     }
 
     .ln div.i small {
-      color: var(--muted)
+      color: var(--muted);
+      font-size: 12px;
+      display: block;
+      margin-top: 2px
+    }
+
+    .ln .rm-btn {
+      grid-area: rm;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      background: #f8ecec;
+      color: #c0392b;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none
+    }
+
+    .ln-foot {
+      grid-area: foot;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fdfcfb;
+      border-radius: 12px;
+      padding: 6px 8px
+    }
+
+    .ln-foot .ln-total {
+      font-size: 15px;
+      font-weight: 900;
+      white-space: nowrap
     }
 
     .sum {
       display: flex;
       justify-content: space-between;
       padding: 6px 0;
-      color: #444
+      color: #444;
+      font-size: 14px;
+      gap: 10px
     }
 
     .sum.tot {
       font-weight: 900;
-      font-size: 19px;
+      font-size: 18px;
       border-top: 2px solid var(--ink);
       margin-top: 8px;
       padding-top: 10px;
@@ -538,19 +618,19 @@
     footer {
       background: #fff;
       border-top: 1px solid var(--line);
-      margin-top: 30px;
-      padding: 26px 16px;
+      margin-top: 26px;
+      padding: 24px 12px;
       text-align: center
     }
 
     footer a {
       display: inline-block;
-      margin: 4px 6px;
+      margin: 4px 4px;
       text-decoration: none;
       background: #f5f1f1;
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 13px;
+      padding: 6px 12px;
+      font-size: 12px;
       font-weight: 700
     }
 
@@ -572,12 +652,15 @@
       font-weight: 700;
       font-size: 14px;
       box-shadow: var(--shadow-lg);
-      white-space: nowrap
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis
     }
 
     .empty {
       text-align: center;
-      padding: 40px 10px;
+      padding: 36px 10px;
       color: var(--muted)
     }
 
@@ -589,22 +672,22 @@
 
     .trust {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 16px
+      margin-top: 14px
     }
 
     .trust div {
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 12px;
+      padding: 10px;
       text-align: center
     }
 
     .trust b {
       display: block;
-      font-size: 13px
+      font-size: 12px
     }
 
     .trust small {
@@ -612,18 +695,118 @@
       font-size: 11px
     }
 
-    @media(max-width:600px) {
+    .thanks-notes {
+      background: #fdf0f2;
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: inline-block;
+      max-width: 100%;
+      word-break: break-word
+    }
+
+    /* ===== تابلت وكمبيوتر ===== */
+    @media(min-width:601px) {
+      .nav {
+        padding: 12px 16px
+      }
+
+      .nav .logo-wrap {
+        width: 48px;
+        height: 48px
+      }
+
+      .nav .brand b {
+        font-size: 20px
+      }
+
+      .nav .brand small {
+        font-size: 12px
+      }
+
       .wrap {
-        padding: 12px;
+        padding: 16px;
         padding-bottom: 110px
       }
 
-      .grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px
+      .hero {
+        padding: 28px 22px;
+        border-radius: 26px
       }
 
-      /* الأقسام في الموبايل بس: 3 في السطر - من غير سكرول بالعرض */
+      .hero h1 {
+        font-size: 30px;
+        max-width: 75%
+      }
+
+      .hero p {
+        font-size: 15px;
+        max-width: 75%
+      }
+
+      .sec-title h3 {
+        font-size: 20px
+      }
+
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px
+      }
+
+      .pc {
+        border-radius: 20px
+      }
+
+      .pi {
+        font-size: 64px
+      }
+
+      .pb {
+        padding: 14px
+      }
+
+      .pn {
+        font-size: 16px
+      }
+
+      .pd {
+        display: block
+      }
+
+      .add {
+        font-size: 14px;
+        padding: 11px 14px;
+        border-radius: 14px
+      }
+
+      .cart-float {
+        width: 64px;
+        height: 64px;
+        bottom: 20px;
+        left: 16px;
+        font-size: 26px
+      }
+
+      .box {
+        border-radius: 20px;
+        padding: 16px
+      }
+
+      .ln {
+        grid-template-columns: 62px 1fr auto;
+        padding: 12px 0
+      }
+
+      .trust {
+        grid-template-columns: 1fr 1fr 1fr
+      }
+
+      .trust b {
+        font-size: 13px
+      }
+    }
+
+    /* ===== موبايل صغير جدا ===== */
+    @media(max-width:600px) {
       .cats {
         flex-wrap: wrap;
         overflow-x: visible;
@@ -643,59 +826,31 @@
         font-size: 16px
       }
 
-      .hero {
-        padding: 22px 16px
-      }
-
-      .hero h1 {
-        font-size: 24px;
-        max-width: 85%
-      }
-
-      .hero p {
-        font-size: 13px;
-        max-width: 85%
-      }
-
-      .pb {
-        padding: 10px
-      }
-
-      .pn {
-        font-size: 14px
-      }
-
-      .pd {
-        display: none
-      }
-
-      .qty button {
-        width: 26px;
-        height: 26px
-      }
-
-      .add {
-        font-size: 12px;
-        padding: 9px 8px
-      }
-
       .row {
-        flex-direction: column
+        flex-direction: column;
+        align-items: stretch
       }
 
       .row select {
         width: 100%
       }
 
-      .cart-float {
-        width: 60px;
-        height: 60px;
-        bottom: 16px;
-        left: 14px
+      .qty {
+        align-self: center
+      }
+    }
+
+    @media(max-width:360px) {
+      .cat {
+        flex: 1 1 calc(50% - 4px)
       }
 
-      .trust {
-        grid-template-columns: 1fr 1fr
+      .grid {
+        gap: 8px
+      }
+
+      .pb {
+        padding: 8px
       }
     }
   </style>
@@ -708,28 +863,23 @@
     const SUPABASE_URL = "https://lxpacuzywmjftnbfvoyp.supabase.co";
     const SUPABASE_KEY = "sb_publishable_i94FivuBcG90O63DMcBIOQ_nXl-6Qcn";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
     const WA = "201553330112";
     const SOCIAL = { "فيسبوك": "#", "إنستجرام": "#", "تيك توك": "#" };
     const SHIP = 60;
     const LOGO = "images/logo.webp";
-
     const $ = s => document.querySelector(s);
     const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const N = n => Number(n).toLocaleString("ar-EG");
     const money = n => N(Math.round(n * 100) / 100) + " جنيه";
     const W = g => g == 1000 ? "١ كيلو" : g > 1000 ? N(g / 1000) + " كيلو" : N(g) + " جرام";
     const en = s => String(s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-
     const CATS = [
       { id: "فواكه مجففة", n: "فواكه مجففة", e: "🍑", fr: 1 },
       { id: "مكسرات", n: "مكسرات", e: "🥜" },
       { id: "شوكولاتات وتسالي", n: "شوكولاتات وتسالي", e: "🍫" },
       { id: "عروض", n: "عروض", e: "🎁" }
     ];
-    const BANNERS = [
-      { t: "طازة لحد باب بيتك", s: "مكسرات وشوكولاتة بجودة تتحس، وتوصيل سريع", img: "" }
-    ];
+    const BANNERS = [{ t: "طازة لحد باب بيتك", s: "مكسرات وشوكولاتة بجودة تتحس، وتوصيل سريع", img: "" }];
     const FALLBACK_PRODUCTS = [
       { id: 1, name: "مشمش مجفف", description: "مشمش مجفف طبيعي بدون سكر مضاف", category: "فواكه مجففة", price_per_kilo: 320, sizes: "", image_url: "", sort_order: 1 },
       { id: 2, name: "تين مجفف", description: "تين مجفف طري وغني بالألياف", category: "فواكه مجففة", price_per_kilo: 380, sizes: "", image_url: "", sort_order: 2 },
@@ -739,22 +889,15 @@
       { id: 6, name: "شوكولاتة داكنة", description: "ألواح شوكولاتة داكنة ٧٠٪", category: "شوكولاتات وتسالي", price_per_kilo: 380, sizes: "", image_url: "", sort_order: 6 },
       { id: 7, name: "بوكس تشكيلة مكسرات", description: "تشكيلة لوز وكاجو وبندق", category: "عروض", price_per_kilo: 600, sizes: "500,1000", image_url: "", sort_order: 7 }
     ];
-
     let S = { cats: CATS, products: [], banners: BANNERS, loaded: false };
     let f = "all", modal = null, sel = {}, F = {}, sl = 0, timer = null;
     let cart = [];
     try { cart = JSON.parse(localStorage.getItem("sr_cart") || "[]") } catch (e) { }
-
-    function mapProduct(row) {
-      return { id: row.id, name: row.name, desc: row.description || "", cat: row.category || "مكسرات", kg: Number(row.price_per_kilo) || 0, sizes: row.sizes || "", img: row.image_url || "", t: Number(row.sort_order) || 0 };
-    }
+    function mapProduct(row) { return { id: row.id, name: row.name, desc: row.description || "", cat: row.category || "مكسرات", kg: Number(row.price_per_kilo) || 0, sizes: row.sizes || "", img: row.image_url || "", t: Number(row.sort_order) || 0 }; }
     async function loadProducts() {
       const { data, error } = await supabaseClient.from("products").select("*").eq("is_active", true).order("sort_order", { ascending: true }).order("id", { ascending: true });
-      if (!error && data && data.length) { S.products = data.map(mapProduct); }
-      else { S.products = FALLBACK_PRODUCTS.map(mapProduct); }
-      S.loaded = true;
-      cart = cart.filter(c => S.products.some(p => String(p.id) === String(c.pid)));
-      saveCart(); render();
+      if (!error && data && data.length) { S.products = data.map(mapProduct); } else { S.products = FALLBACK_PRODUCTS.map(mapProduct); }
+      S.loaded = true; cart = cart.filter(c => S.products.some(p => String(p.id) === String(c.pid))); saveCart(); render();
     }
     const saveCart = () => { try { localStorage.setItem("sr_cart", JSON.stringify(cart)) } catch (e) { } };
     const P = id => S.products.find(p => String(p.id) === String(id));
@@ -768,7 +911,6 @@
     const toast = m => { const d = document.createElement("div"); d.className = "toast"; d.textContent = m; document.body.append(d); setTimeout(() => d.remove(), 2200) };
     const ph = p => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.parentElement.innerHTML='${C(p.cat).e || "🍫"}'">` : (C(p.cat).e || "🍫");
     const thumbSmall = p => p.img ? `<img src="${esc(p.img)}" alt="" onerror="this.remove()">` : (C(p.cat).e || "🍫");
-
     function ctl(p) {
       const c = cs(p);
       return `<div class="row"><select data-a="sz" data-p="${esc(p.id)}">${sizes(p).map(g => `<option value="${g}" ${g == c.g ? "selected" : ""}>${W(g)}</option>`).join("")}</select><div class="qty"><button data-a="qm" data-p="${esc(p.id)}">−</button><b>${N(c.q)}</b><button data-a="qp" data-p="${esc(p.id)}">+</button></div></div><button class="add" data-a="add" data-p="${esc(p.id)}">أضف للسلة  ${money(price(p, c.g) * c.q)}</button>`
@@ -776,13 +918,9 @@
     function card(p) {
       return `<div class="pc"><div class="pi" data-a="open" data-p="${esc(p.id)}">${ph(p)}<span class="tag">${esc(C(p.cat).n || "")}</span></div><div class="pb"><div class="pn" data-a="open" data-p="${esc(p.id)}">${esc(p.name)}</div><p class="pd">${esc((p.desc || "").slice(0, 55))}</p><div class="ctl" data-p="${esc(p.id)}" style="display:flex;flex-direction:column;gap:8px;margin-top:auto">${ctl(p)}</div></div></div>`
     }
-    const nav = () => `<div class="nav"><div class="logo-wrap">${LOGO ? `<img src="${LOGO}" alt="Snacks Rose" onerror="this.parentElement.innerHTML='🌹'">` : `🌹`}</div><div class="brand"><b>Snacks Rose</b><small>مكسرات • شوكولاتة • فواكه مجففة</small></div></div>`;
-
-    // زرار السلة الجديد: دايرة واحدة بس - أيقونة + عدد - ظاهر على طول حتى لو فاضي
+    const nav = () => `<a href="#home"><div class="nav"><div class="logo-wrap">${LOGO ? `<img src="${LOGO}" alt="Snacks Rose" onerror="this.parentElement.innerHTML='🌹'">` : `🌹`}</div><div class="brand"><b>Snacks Rose</b><small>مكسرات • شوكولاتة • فواكه مجففة</small></div></div></a>`;
     const cartFloat = () => `<button class="cart-float" onclick="location.hash='#cart'">🛒${cnt() ? `<span class="count">${N(cnt())}</span>` : ``}</button>`;
-
     const foot = () => `<footer>${LOGO ? `<img src="${LOGO}" width="64" height="64" style="border-radius:50%;object-fit:cover" alt="" onerror="this.style.display='none'">` : ""}<div style="font-weight:900;font-size:18px;margin-top:6px">Snacks Rose</div><div style="color:#888;font-size:13px">شوكولاتة ومكسرات طازة لحد باب بيتك</div><div style="margin-top:10px">${Object.entries(SOCIAL).map(([k, v]) => `<a href="${v}" target="_blank" rel="noopener">${k}</a>`).join("")}<a class="wa-link" href="https://wa.me/${WA}" target="_blank" rel="noopener">💬 واتساب</a></div><small style="color:#aaa">© Snacks Rose</small></footer>`;
-
     function home() {
       if (!S.loaded) return `<div class="wrap"><div class="loading">جارٍ تحميل المنتجات... 🌹</div></div>`;
       const ps = S.products.filter(p => f == "all" || p.cat == f).sort((a, b) => a.t - b.t);
@@ -795,26 +933,22 @@ ${ps.length ? `<div class="grid">${ps.map(card).join("")}</div>` : `<div class="
 <div class="trust"><div><b>🚚 توصيل سريع</b><small>خلال ٣ أيام</small></div><div><b>🌿 طازة دايماً</b><small>جودة مضمونة</small></div><div><b>💳 الدفع عند الاستلام</b><small>سهل وآمن</small></div></div>
 </div>`
     }
-
     function cartPg() {
       const L = lines();
       if (!L.length) return `<div class="wrap"><div class="empty"><div style="font-size:60px">🛒</div><h3>السلة فاضية</h3><p style="color:#888">لسه مضفتش حاجة</p><br><button class="btn" onclick="location.hash='#home'">كمّل تسوق</button></div></div>`;
-      return `<div class="wrap"><h3 style="font-size:22px;font-weight:900;margin-bottom:12px">سلة المشتريات</h3><div class="box">${L.map(l => `<div class="ln"><div class="th">${thumbSmall(l.p)}</div><div class="i"><b>${esc(l.p.name)}</b><br><small>${W(l.g)} • ${money(price(l.p, l.g))}</small></div><div class="qty"><button data-a="cm" data-k="${esc(l.pid)}|${l.g}">−</button><b>${N(l.q)}</b><button data-a="cp" data-k="${esc(l.pid)}|${l.g}">+</button></div><b>${money(price(l.p, l.g) * l.q)}</b><button class="btn g" style="padding:8px 12px" data-a="rm" data-k="${esc(l.pid)}|${l.g}">✕</button></div>`).join("")}</div>
+      return `<div class="wrap"><h3 style="font-size:22px;font-weight:900;margin-bottom:12px">سلة المشتريات</h3><div class="box">${L.map(l => `<div class="ln"><div class="th">${thumbSmall(l.p)}</div><div class="i"><b>${esc(l.p.name)}</b><small>${W(l.g)} • ${money(price(l.p, l.g))}</small></div><button class="rm-btn" data-a="rm" data-k="${esc(l.pid)}|${l.g}">✕</button><div class="ln-foot"><div class="qty"><button data-a="cm" data-k="${esc(l.pid)}|${l.g}">−</button><b>${N(l.q)}</b><button data-a="cp" data-k="${esc(l.pid)}|${l.g}">+</button></div><b class="ln-total">${money(price(l.p, l.g) * l.q)}</b></div></div>`).join("")}</div>
 <div class="box"><h3 style="margin:0 0 6px">الحساب</h3><div class="sum"><span>إجمالي المنتجات</span><span>${money(sub())}</span></div><div class="sum"><span>الشحن</span><span>${money(SHIP)}</span></div><div class="sum tot"><span>الإجمالي</span><span>${money(sub() + SHIP)}</span></div></div>
 <div class="box"><h3 style="margin:0">بيانات التوصيل</h3><label>الاسم</label><input data-f="name" value="${esc(F.name || "")}" autocomplete="name"><label>العنوان</label><textarea data-f="addr" rows="2" autocomplete="street-address">${esc(F.addr || "")}</textarea><label>رقم الموبايل</label><input data-f="phone" type="tel" inputmode="tel" value="${esc(F.phone || "")}" autocomplete="tel"><label>ملاحظات للطلب <span style="font-weight:400;color:#888">(اختياري)</span></label><textarea data-f="notes" rows="2" placeholder="مثال: التوصيل بعد الساعة 5، أو خلي الشوكولاتة بعيد عن الشمس...">${esc(F.notes || "")}</textarea><br><br><button class="btn" id="orderBtn" style="width:100%;font-size:18px;padding:14px" data-a="order">تأكيد الطلب • ${money(sub() + SHIP)}</button></div></div>`
     }
-
     function thanks() {
       let o = null; try { o = JSON.parse(localStorage.getItem("sr_last")) } catch (e) { }
       const msg = o ? encodeURIComponent(`طلب جديد من Snacks Rose\nالاسم: ${o.name}\nالعنوان: ${o.addr}\nالموبايل: ${o.phone}\n` + (o.notes ? `ملاحظات: ${o.notes}\n` : "") + o.items.map(i => `- ${i.n} (${W(i.g)}) × ${i.q}`).join("\n") + `\nالإجمالي: ${money(o.total)} (شامل الشحن)`) : "";
-      return `<div class="wrap"><div class="box empty"><div style="font-size:70px">🎉</div><h2>شكراً ليك${o ? " يا " + esc(o.name) : ""}!</h2><p>تم استلام طلبك، وهيوصلك خلال ٣ أيام.</p>${o ? `<p>رقم الطلب: <b>${esc(String(o.id).slice(-6))}</b> • الإجمالي: <b>${money(o.total)}</b></p>${o.notes ? `<p style="background:#fdf0f2;padding:8px 12px;border-radius:10px;display:inline-block">📝 ملاحظاتك: <b>${esc(o.notes)}</b></p>` : ""}<br><br><a class="btn" style="display:inline-block;text-decoration:none" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">تأكيد الطلب على واتساب</a><br><br>` : ""}<button class="btn g" onclick="location.hash='#home'">رجوع للمتجر</button></div></div>`
+      return `<div class="wrap"><div class="box empty"><div style="font-size:70px">🎉</div><h2>شكراً ليك${o ? " يا " + esc(o.name) : ""}!</h2><p>تم استلام طلبك، وهيوصلك خلال ٣ أيام.</p>${o ? `<p>رقم الطلب: <b>${esc(String(o.id).slice(-6))}</b> • الإجمالي: <b>${money(o.total)}</b></p>${o.notes ? `<p class="thanks-notes">📝 ملاحظاتك: <b>${esc(o.notes)}</b></p>` : ""}<br><br><a class="btn" style="display:inline-block;text-decoration:none" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">تأكيد الطلب على واتساب</a><br><br>` : ""}<button class="btn g" onclick="location.hash='#home'">رجوع للمتجر</button></div></div>`
     }
-
     function modalH() {
       const p = P(modal); if (!p) return "";
       return `<div class="mod" data-a="closem"><div class="md"><button class="x" data-a="closem">✕</button><div class="pi" style="aspect-ratio:16/10">${ph(p)}</div><h2 style="margin:14px 0 0;font-size:22px">${esc(p.name)}</h2><p style="color:#777">${esc(p.desc)}</p><small style="color:#999">${esc(C(p.cat).n || "")}</small><div class="ctl" data-p="${esc(p.id)}" style="display:flex;flex-direction:column;gap:10px;margin-top:14px">${ctl(p)}</div></div></div>`
     }
-
     function render() {
       clearInterval(timer);
       const h = (location.hash || "#home").slice(1);
@@ -824,7 +958,6 @@ ${ps.length ? `<div class="grid">${ps.map(card).join("")}</div>` : `<div class="
     }
     const refCtl = id => { const p = P(id); document.querySelectorAll(`.ctl[data-p="${CSS.escape(String(id))}"]`).forEach(e => e.innerHTML = ctl(p)) };
     const addCart = (k, d) => { const [pid, g] = k.split("|"); const i = cart.findIndex(c => c.pid == pid && c.g == g); if (i < 0) return; cart[i].q += d; if (cart[i].q < 1) cart.splice(i, 1); saveCart(); render(); };
-
     async function placeOrder() {
       const name = (F.name || "").trim();
       const addr = (F.addr || "").trim();
@@ -842,7 +975,6 @@ ${ps.length ? `<div class="grid">${ps.map(card).join("")}</div>` : `<div class="
       try { localStorage.setItem("sr_last", JSON.stringify(oForThanks)) } catch (e) { }
       cart = []; saveCart(); F = {}; location.hash = "#thanks";
     }
-
     document.addEventListener("click", async e => {
       const t = e.target.closest("[data-a]"); if (!t) return;
       const a = t.dataset.a, p = t.dataset.p;
@@ -857,14 +989,8 @@ ${ps.length ? `<div class="grid">${ps.map(card).join("")}</div>` : `<div class="
       if (a == "rm") { const [pid, g] = t.dataset.k.split("|"); cart = cart.filter(c => !(c.pid == pid && c.g == g)); saveCart(); return render() }
       if (a == "order") return placeOrder();
     });
-    document.addEventListener("change", e => {
-      const t = e.target, a = t.dataset.a;
-      if (a == "sz") { cs(P(t.dataset.p)).g = +t.value; return refCtl(t.dataset.p) }
-    });
-    document.addEventListener("input", e => {
-      const t = e.target;
-      if (t.dataset.f) F[t.dataset.f] = t.value;
-    });
+    document.addEventListener("change", e => { const t = e.target, a = t.dataset.a; if (a == "sz") { cs(P(t.dataset.p)).g = +t.value; return refCtl(t.dataset.p) } });
+    document.addEventListener("input", e => { const t = e.target; if (t.dataset.f) F[t.dataset.f] = t.value; });
     addEventListener("hashchange", () => { modal = null; render(); scrollTo(0, 0) });
     render();
     loadProducts();
